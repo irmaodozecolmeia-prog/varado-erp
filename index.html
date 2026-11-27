@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1B3F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Varado ERP">
+<title>Varado ERP</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23FF6A13'/%3E%3Cpath d='M24 30 L46 70 L70 33' fill='none' stroke='%23fff' stroke-width='11' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpolygon points='80,18 62,26 78,38' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0B1B3F;--navy2:#13254D;--navy3:#1C2E5C;--orange:#FF6A13;--orange-ink:#2A0E00;--orange-soft:#FFF4EC;
+  --bg:#F6F7FB;--card:#FFFFFF;--line:#EEF1F7;--line2:#DDE2EC;--muted:#5A6480;--ink:#0B1B3F;
+  --green:#0E7A4D;--green-soft:#E3F6EC;--red:#B42318;--red-soft:#FDECEC;--blue:#1D4ED8;--blue-soft:#E6EEFF;
+  --ml:#E6C800;--sh:#EE4D2D;--tt:#111111;
+  --radius:16px;--shadow:0 1px 2px rgba(11,27,63,.06);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0}
+button,input,select{font:inherit;color:inherit}
+a{color:var(--ink)}
+.num{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;letter-spacing:-.3px}
+.app{display:flex;min-height:100vh}
+/* Sidebar */
+.side{width:248px;flex:0 0 248px;background:var(--navy);padding:24px 16px;display:flex;flex-direction:column;gap:28px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:10px;padding:0 8px;text-decoration:none}
+.brand b{font-family:"Space Grotesk",sans-serif;font-size:22px;letter-spacing:-.5px;color:#fff}
+.brand i{font-style:normal;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:13px;color:#FF8A47}
+.nav{display:flex;flex-direction:column;gap:4px}
+.nav a{display:flex;align-items:center;gap:12px;padding:12px;border-radius:10px;color:#C3CADB;text-decoration:none;font-size:15px;font-weight:500}
+.nav a:hover{background:#16295A;color:#fff}
+.nav a.on{background:var(--navy3);color:#fff;font-weight:600}
+.nav a.on svg{stroke:#FF8A47}
+.accts{margin-top:auto;display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:12px;background:var(--navy2);text-decoration:none}
+.accts small{font-size:12px;font-weight:600;letter-spacing:1px;color:#9AA5C0}
+.accts span{display:flex;align-items:center;gap:10px;font-size:14px;color:#fff}
+.dot{width:8px;height:8px;border-radius:4px;display:inline-block;flex:0 0 auto}
+/* Mobile top + bottom bars */
+.topbar,.tabbar{display:none}
+main{flex:1;min-width:0;padding:32px 40px 48px;display:flex;flex-direction:column;gap:20px;max-width:1400px}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px}
+.head h1{font-family:"Space Grotesk",sans-serif;font-size:32px;letter-spacing:-.5px}
+.sub{font-size:15px;color:var(--muted);margin-top:6px}
+.demo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-radius:12px;background:var(--orange-soft);color:#7A2E00;font-size:14px}
+.demo a{font-weight:600;color:#7A2E00}
+.card{background:var(--card);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+.card h2{font-size:17px;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.kpi{background:var(--card);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow)}
+.kpi .l{font-size:14px;color:var(--muted)}
+.kpi .v{font-size:30px}
+.kpi .d{font-size:13px;font-weight:600}
+.kpi.dark{background:var(--navy)}
+.kpi.dark .l{color:#C3CADB}.kpi.dark .v{color:#fff}
+.up{color:var(--green)}.down{color:var(--red)}
+.kpi.dark .up{color:#4ADE9B}.kpi.dark .down{color:#FCA5A5}
+.seg{display:inline-flex;gap:4px;padding:4px;border-radius:12px;background:#E9ECF4}
+.seg button{min-height:40px;padding:0 14px;border:0;border-radius:9px;background:transparent;color:var(--muted);font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(11,27,63,.12)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--line2);background:#fff;font-size:14px;font-weight:600;cursor:pointer}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line2);background:#fff;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;color:var(--ink)}
+.btn.dark{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.primary{background:var(--orange);border-color:var(--orange);color:var(--orange-ink);font-size:16px;font-weight:700;min-height:52px}
+.btn:disabled{background:#E3E7F0;border-color:#E3E7F0;color:var(--muted);cursor:not-allowed}
+.badge{display:inline-flex;align-items:center;min-height:26px;padding:0 10px;border-radius:8px;font-size:12px;font-weight:700;white-space:nowrap}
+.b-ml{background:#FFF3A3;color:#4A3F00}.b-sh{background:#FDE3DC;color:#9A2A10}.b-tt{background:#111;color:#fff}
+.pill{display:inline-flex;align-items:center;min-height:28px;padding:0 12px;border-radius:14px;font-size:13px;font-weight:600;white-space:nowrap}
+.st-enviar{background:#FFF1E6;color:#A33D00}.st-enviado{background:var(--blue-soft);color:var(--blue)}.st-entregue{background:var(--green-soft);color:var(--green)}.st-cancelado{background:#F0F1F5;color:var(--muted)}
+.search{display:flex;align-items:center;gap:10px;min-width:260px;min-height:44px;padding:0 14px;border-radius:12px;background:#fff;border:1px solid var(--line2)}
+.search input{flex:1;border:0;outline:none;background:transparent;font-size:14px;min-width:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.order{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.order .top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:16px 20px}
+.order .info{flex:1 1 240px;min-width:0;display:flex;flex-direction:column;gap:4px}
+.order .info b{font-size:15px;font-weight:600}
+.order .info small{font-size:13px;color:var(--muted)}
+.order .val{display:flex;flex-direction:column;align-items:flex-end;gap:4px;min-width:120px}
+.order .acts{display:flex;gap:8px}
+.costs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;padding:16px 20px 20px;background:#F8F9FC;border-top:1px solid var(--line)}
+.costs div{display:flex;flex-direction:column;gap:4px}
+.costs small{font-size:12px;color:var(--muted)}
+.costs b{font-size:15px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:200px;border-bottom:1px solid #E3E7F0}
+.bars div{flex:1 1 0;border-radius:6px 6px 2px 2px;background:#C9D1E6;min-height:2px;position:relative}
+.bars div.last{background:var(--orange)}
+.bars div.neg{background:#F5B5B0}
+.tick{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.track{height:8px;border-radius:4px;background:#EEF1F7}.track div{height:8px;border-radius:4px}
+.list-row{display:flex;align-items:center;gap:14px;padding:10px 0;border-top:1px solid var(--line)}
+.rank{width:28px;height:28px;border-radius:8px;background:#F0F2F8;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--muted);flex:0 0 auto}
+.group{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.group .gh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;background:#F8F9FC;border-bottom:1px solid var(--line)}
+.lrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:14px 20px;border-top:1px solid #F1F3F8;cursor:pointer}
+.lrow.sel{background:#FFF8F2}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--orange);cursor:pointer;flex:0 0 auto}
+.field{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px}
+.field .lbl{display:flex;flex-direction:column;gap:2px;min-width:0}
+.field .lbl small{font-size:12px;color:var(--muted)}
+.inp{display:flex;align-items:center;gap:6px;flex:0 0 auto;min-height:42px;padding:0 10px;border:1px solid var(--line2);border-radius:10px;background:#fff}
+.inp:focus-within{outline:2px solid var(--orange);outline-offset:1px}
+.inp span{font-size:13px;color:var(--muted)}
+.inp input{width:84px;border:0;outline:none;background:transparent;font-size:15px;font-weight:600;text-align:right}
+.inp.wide input{width:200px;text-align:left}
+.dre div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;font-size:14px;border-top:1px solid #F1F3F8}
+.dre div.s{font-weight:700;border-top-color:var(--line2)}
+.dre div.f{font-weight:700;font-size:15px;padding-top:12px;border-top:2px solid var(--navy)}
+.dre em{font-style:normal;min-width:56px;text-align:right;color:var(--muted);font-weight:500}
+.stack{display:flex;height:44px;border-radius:10px;overflow:hidden;background:var(--red-soft)}
+.stack div{display:flex;align-items:center;padding-left:8px;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:12px;font-weight:600;color:var(--muted);text-align:right;padding:8px}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+td{padding:10px 8px;text-align:right;border-top:1px solid var(--line)}
+td .inp{display:inline-flex;min-height:36px}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.alert{padding:12px 16px;border-radius:10px;background:var(--red-soft);color:#9B1C1C;font-size:14px;font-weight:600}
+.ok{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-radius:14px;background:var(--green-soft);color:#0B5C3A;font-weight:600}
+.preview{display:flex;justify-content:center;padding:16px;border-radius:12px;background:#EEF1F7}
+.mini{width:180px;height:270px;background:#fff;border:1px solid #C9D1E6;border-radius:4px;padding:12px;display:flex;flex-direction:column;gap:8px;font-size:9px;color:#111}
+.barcode{height:46px;background:repeating-linear-gradient(90deg,#111 0 2px,#fff 2px 4px,#111 4px 5px,#fff 5px 8px,#111 8px 11px,#fff 11px 12px)}
+.acc{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:18px 0;border-top:1px solid var(--line)}
+.acc .ic{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+.empty{padding:40px;border-radius:var(--radius);background:#fff;text-align:center;color:var(--muted)}
+#print-area{display:none}
+/* Mobile */
+@media (max-width: 900px){
+  .side{display:none}
+  .topbar{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5;padding:14px 16px;padding-top:calc(14px + env(safe-area-inset-top));background:var(--navy)}
+  .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:5;background:#fff;border-top:1px solid var(--line2);padding-bottom:env(safe-area-inset-bottom)}
+  .tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 0 8px;font-size:12px;font-weight:600;color:var(--muted);text-decoration:none;min-height:56px}
+  .tabbar a.on{color:var(--orange)}
+  .tabbar a.on svg{stroke:var(--orange)}
+  .app{flex-direction:column}
+  main{padding:20px 16px 96px;gap:16px}
+  .head h1{font-size:26px}
+  .kpi .v{font-size:21px;white-space:nowrap}
+  .grid4{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .kpi{padding:16px}
+  .card{padding:18px}
+  .search{min-width:0;width:100%}
+  .seg{overflow-x:auto;max-width:100%}
+  .order .val{align-items:flex-start}
+  .order .acts{width:100%}
+  .order .acts .btn{flex:1}
+  .inp.wide input{width:150px}
+}
+@media print{
+  body *{visibility:hidden}
+  #print-area,#print-area *{visibility:visible}
+  #print-area{display:block;position:absolute;left:0;top:0}
+  .lbl10{width:100mm;height:150mm;padding:6mm;box-sizing:border-box;page-break-after:always;font-family:Arial,sans-serif;color:#000;display:flex;flex-direction:column;gap:3mm;border:0}
+  .a4grid{display:grid;grid-template-columns:repeat(2,100mm);grid-auto-rows:140mm;gap:4mm;page-break-after:always}
+  .a4grid .lbl10{height:140mm;border:1px dashed #999;page-break-after:auto}
+  .pick{padding:10mm;font-family:Arial,sans-serif;page-break-after:always}
+  .pick table td,.pick table th{border:1px solid #999;padding:2mm;text-align:left}
+}
+</style>
+<style id="page-size">@page{size:100mm 150mm;margin:0}</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side" aria-label="Menu">
+    <a class="brand" href="#painel"><svg width="34" height="34" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#FF6A13"/><path d="M24 30 L46 70 L70 33" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><polygon points="80,18 62,26 78,38" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg><b>VARADO</b><i>ERP</i></a>
+    <nav class="nav" id="nav"></nav>
+    <a class="accts" href="#contas">
+      <small>CONTAS</small>
+      <span><i class="dot" style="background:#FFE600"></i>Mercado Livre</span>
+      <span><i class="dot" style="background:#EE4D2D"></i>Shopee</span>
+      <span><i class="dot" style="background:#25F4EE"></i>TikTok Shop</span>
+    </a>
+  </aside>
+  <header class="topbar">
+    <a class="brand" href="#painel" style="padding:0"><svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#FF6A13"/><path d="M24 30 L46 70 L70 33" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><polygon points="80,18 62,26 78,38" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg><b style="font-size:20px">VARADO</b><i>ERP</i></a>
+    <a href="#contas" aria-label="Contas" style="color:#fff;display:flex;align-items:center;justify-content:center;width:44px;height:44px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
+  </header>
+  <main id="view" tabindex="-1"></main>
+  <nav class="tabbar" id="tabbar" aria-label="Menu"></nav>
+</div>
+<div id="print-area" aria-hidden="true"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------- utilidades ---------- */
+const $ = (s, r) => (r || document).querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl = (v) => (v < -0.004 ? '−R$ ' : 'R$ ') + Math.abs(v).toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+const pct = (v) => (isFinite(v) ? v : 0).toFixed(1).replace('.', ',') + '%';
+const num = (s) => { const t = String(s == null ? '' : s).trim(); const n = parseFloat(t.indexOf(',') >= 0 ? t.replace(/\./g, '').replace(',', '.') : t); return isNaN(n) ? 0 : n; };
+const DAY = 86400000;
+const startOfDay = (d) => { const x = new Date(d); x.setHours(0, 0, 0, 0); return x.getTime(); };
+const dmy = (t) => { const d = new Date(t); return String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0'); };
+const hm = (t) => { const d = new Date(t); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
+const when = (t) => { const today = startOfDay(Date.now()); if (t >= today) return 'Hoje ' + hm(t); if (t >= today - DAY) return 'Ontem ' + hm(t); return dmy(t) + ' ' + hm(t); };
+
+/* ---------- dados salvos no navegador ---------- */
+const KEY = 'varado.v1';
+const DEFAULT_CFG = { mlPct: '12', mlFix: '6,50', flex: '10', shPct: '14', shFix: '4', ttPct: '6', ttFix: '4', imp: '4', emb: '1,50', fixos: '2500', ads: '1420', noTaxFlex: true, loja: '', remetente: '' };
+function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+function save() { try { localStorage.setItem(KEY, JSON.stringify({ cfg: S.cfg, costs: S.costs, printed: S.printed })); } catch (e) {} }
+const saved = load();
+
+/* ---------- produtos e pedidos de demonstração ---------- */
+const PRODUCTS = [
+  { id: 'cr', name: 'Creatina Monohidratada 300g', price: 89.9, cost: 38.5, frete: 14, w: 5 },
+  { id: 'wh', name: 'Whey Protein Concentrado 900g', price: 139.9, cost: 74, frete: 19, w: 3 },
+  { id: 'co', name: 'Colágeno Verisol 120 cápsulas', price: 79.9, cost: 28, frete: 13, w: 4 },
+  { id: 'pt', name: 'Pré-treino 300g', price: 99.9, cost: 42, frete: 15, w: 2 },
+  { id: 'om', name: 'Ômega 3 120 cápsulas', price: 54.9, cost: 21, frete: 9, w: 3 },
+  { id: 'pa', name: 'Pasta de amendoim 1kg', price: 39.9, cost: 22, frete: 8, w: 2 },
+  { id: 'mg', name: 'Magnésio Dimalato 60 cápsulas', price: 49.9, cost: 16, frete: 8, w: 2 },
+  { id: 'bc', name: 'BCAA 2:1:1 120 cápsulas', price: 64.9, cost: 24, frete: 9, w: 1 }
+];
+const PM = {}; PRODUCTS.forEach((p) => { PM[p.id] = p; });
+const NAMES = ['Rafael M.', 'Juliana P.', 'Bruno S.', 'Camila R.', 'Diego A.', 'Patrícia L.', 'Lucas F.', 'Fernanda C.', 'Aline T.', 'Thiago B.', 'Marina G.', 'Gustavo H.', 'Larissa N.', 'Pedro V.', 'Bianca O.', 'Felipe D.', 'Renata K.', 'André Q.', 'Sabrina E.', 'Vinícius J.'];
+const CITIES = ['Niterói - RJ', 'São Paulo - SP', 'Cabo Frio - RJ', 'Belo Horizonte - MG', 'Campinas - SP', 'Curitiba - PR', 'Rio de Janeiro - RJ', 'Salvador - BA', 'Vitória - ES', 'Goiânia - GO', 'Porto Alegre - RS', 'Recife - PE', 'Juiz de Fora - MG', 'Macaé - RJ'];
+
+function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function pickW(r, items, wkey) { const tot = items.reduce((s, i) => s + i[wkey], 0); let x = r() * tot; for (const i of items) { x -= i[wkey]; if (x <= 0) return i; } return items[items.length - 1]; }
+
+function makeOrders() {
+  const r = rng(20261126);
+  const today = startOfDay(Date.now());
+  const now = Date.now();
+  const out = [];
+  let seq = 48000;
+  for (let d = 59; d >= 0; d--) {
+    const day = today - d * DAY;
+    const dow = new Date(day).getDay();
+    let n = Math.round(9 + r() * 9 + (dow === 1 || dow === 2 ? 3 : 0) + (59 - d) * 0.06);
+    for (let k = 0; k < n; k++) {
+      const t = day + Math.floor((7 + r() * 15) * 3600000);
+      if (t > now) continue;
+      const ch = pickW(r, [{ c: 'ml', w: 55 }, { c: 'sh', w: 30 }, { c: 'tt', w: 15 }], 'w').c;
+      const p = pickW(r, PRODUCTS, 'w');
+      const qty = r() < 0.12 ? 2 : 1;
+      let ship;
+      if (ch === 'ml') { const x = r(); ship = x < 0.55 ? 'Correios' : x < 0.75 ? 'Flex' : 'Full'; }
+      else if (ch === 'sh') ship = 'Coleta';
+      else ship = 'TikTok';
+      const age = (today - day) / DAY;
+      let status;
+      if (r() < 0.04) status = 'cancelado';
+      else if (age <= 1) status = ship === 'Full' ? 'enviado' : 'enviar';
+      else if (age <= 5) status = 'enviado';
+      else status = 'entregue';
+      seq += 1 + Math.floor(r() * 3);
+      out.push({ id: ch.toUpperCase() + '-' + seq, ch, pid: p.id, qty, price: p.price, ship, status, t, buyer: NAMES[Math.floor(r() * NAMES.length)], city: CITIES[Math.floor(r() * CITIES.length)] });
+    }
+  }
+  return out.sort((a, b) => b.t - a.t);
+}
+const ORDERS = makeOrders();
+
+/* ---------- estado ---------- */
+const S = {
+  cfg: Object.assign({}, DEFAULT_CFG, saved.cfg || {}),
+  costs: Object.assign({}, (function () { const c = {}; PRODUCTS.forEach((p) => { c[p.id] = String(p.cost).replace('.', ','); }); return c; })(), saved.costs || {}),
+  printed: saved.printed || {},
+  ui: { period: '30', vch: 'all', vst: 'enviar', vq: '', open: null, limit: 30, sel: {}, fmt: 'term', picking: true, done: null, confirmReset: false }
+};
+
+/* ---------- cálculo do lucro de cada pedido ---------- */
+function C() { const c = {}; ['mlPct', 'mlFix', 'flex', 'shPct', 'shFix', 'ttPct', 'ttFix', 'imp', 'emb', 'fixos', 'ads'].forEach((k) => { c[k] = num(S.cfg[k]); }); return c; }
+function calc(o, c) {
+  if (o.status === 'cancelado') return { rec: 0, taxa: 0, frete: 0, imp: 0, emb: 0, custo: 0, lucro: 0 };
+  const p = PM[o.pid];
+  const rec = o.price * o.qty;
+  let taxa = 0, frete = 0;
+  if (o.ch === 'ml') {
+    taxa = rec * c.mlPct / 100 + (o.price < 79 ? c.mlFix * o.qty : 0);
+    frete = o.ship === 'Flex' ? c.flex : p.frete;
+  } else if (o.ch === 'sh') {
+    taxa = rec * c.shPct / 100 + c.shFix * o.qty;
+  } else {
+    taxa = rec * c.ttPct / 100 + c.ttFix * o.qty;
+  }
+  const imp = (o.ch === 'ml' && o.ship === 'Flex' && S.cfg.noTaxFlex) ? 0 : rec * c.imp / 100;
+  const emb = c.emb;
+  const custo = num(S.costs[o.pid]) * o.qty;
+  return { rec, taxa, frete, imp, emb, custo, lucro: rec - taxa - frete - imp - emb - custo };
+}
+function agg(list, c) {
+  const T = { rec: 0, taxa: 0, frete: 0, imp: 0, emb: 0, custo: 0, lucro: 0, n: 0, qty: 0 };
+  list.forEach((o) => { const x = calc(o, c); for (const k in x) T[k] += x[k]; if (o.status !== 'cancelado') { T.n++; T.qty += o.qty; } });
+  return T;
+}
+function inRange(days, offset) {
+  const today = startOfDay(Date.now());
+  const end = today + DAY - offset * days * DAY;
+  const start = end - days * DAY;
+  return ORDERS.filter((o) => o.t >= start && o.t < end);
+}
+
+/* ---------- ícones e navegação ---------- */
+const ICON = {
+  painel: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
+  vendas: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>',
+  etiquetas: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>',
+  lucro: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 20h18"/><path d="M6 16v-5"/><path d="M11 16V8"/><path d="M16 16v-3"/><path d="M20 4l-6 6-3-3-5 5"/></svg>'
+};
+const ROUTES = [['painel', 'Painel'], ['vendas', 'Vendas'], ['etiquetas', 'Etiquetas'], ['lucro', 'Lucro']];
+function route() { const h = (location.hash || '#painel').slice(1); return ['painel', 'vendas', 'etiquetas', 'lucro', 'contas'].indexOf(h) >= 0 ? h : 'painel'; }
+function renderNav() {
+  const cur = route();
+  const items = ROUTES.map(([id, label]) => '<a href="#' + id + '" class="' + (cur === id ? 'on' : '') + '"' + (cur === id ? ' aria-current="page"' : '') + '>' + ICON[id] + label + '</a>').join('');
+  $('#nav').innerHTML = items;
+  $('#tabbar').innerHTML = items;
+}
+const demoBar = '<div class="demo"><span><b>Modo demonstração.</b> Os pedidos são de exemplo até você conectar suas contas.</span><a href="#contas">Ver contas</a></div>';
+const badge = (ch) => ({ ml: '<span class="badge b-ml">Mercado Livre</span>', sh: '<span class="badge b-sh">Shopee</span>', tt: '<span class="badge b-tt">TikTok Shop</span>' })[ch];
+const STATUS = { enviar: 'Pronto pra enviar', enviado: 'A caminho', entregue: 'Entregue', cancelado: 'Cancelado' };
+const SHIPNAME = { Correios: 'Correios / Agência', Flex: 'Flex', Full: 'Full', Coleta: 'Coleta Shopee', TikTok: 'Envio TikTok' };
+const delta = (a, b) => { if (!b) return ''; const d = (a - b) / Math.abs(b) * 100; return '<span class="d ' + (d >= 0 ? 'up' : 'down') + '">' + (d >= 0 ? '▲ ' : '▼ ') + pct(Math.abs(d)) + ' vs anterior</span>'; };
+
+/* ---------- PAINEL ---------- */
+function vPainel() {
+  const c = C();
+  const days = { hoje: 1, '7': 7, '30': 30 }[S.ui.period];
+  const cur = agg(inRange(days, 0), c), prev = agg(inRange(days, 1), c);
+  const today = startOfDay(Date.now());
+  const daily = [];
+  for (let i = 13; i >= 0; i--) { const s = today - i * DAY; daily.push({ t: s, v: agg(ORDERS.filter((o) => o.t >= s && o.t < s + DAY), c).lucro }); }
+  const max = Math.max.apply(null, daily.map((d) => Math.abs(d.v)).concat([1]));
+  const chs = [['ml', 'Mercado Livre', '#E6C800'], ['sh', 'Shopee', '#EE4D2D'], ['tt', 'TikTok Shop', '#111']].map(([k, n, col]) => { const a = agg(inRange(days, 0).filter((o) => o.ch === k), c); return { k, n, col, a }; });
+  const totRec = chs.reduce((s, x) => s + x.a.rec, 0) || 1;
+  const pend = ORDERS.filter((o) => o.status === 'enviar' && !S.printed[o.id]);
+  const cnt = (f) => pend.filter(f).length;
+  const prods = PRODUCTS.map((p) => { const a = agg(inRange(days, 0).filter((o) => o.pid === p.id), c); return { p, a }; }).sort((x, y) => y.a.lucro - x.a.lucro).slice(0, 5);
+  const per = { hoje: 'Hoje', '7': 'Últimos 7 dias', '30': 'Últimos 30 dias' }[S.ui.period];
+  return demoBar +
+  '<div class="head"><div><h1>Painel</h1><div class="sub">' + per + ' · todas as contas</div></div>' +
+  '<div class="seg" role="group" aria-label="Período">' + [['hoje', 'Hoje'], ['7', '7 dias'], ['30', '30 dias']].map(([v, l]) => '<button data-act="period" data-v="' + v + '" class="' + (S.ui.period === v ? 'on' : '') + '">' + l + '</button>').join('') + '</div></div>' +
+  '<section class="grid4">' +
+    '<div class="kpi"><span class="l">Faturamento</span><span class="v num">' + brl(cur.rec) + '</span>' + delta(cur.rec, prev.rec) + '</div>' +
+    '<div class="kpi"><span class="l">Pedidos</span><span class="v num">' + cur.n + '</span><span class="d" style="color:var(--muted)">ticket médio ' + brl(cur.rec / (cur.n || 1)) + '</span></div>' +
+    '<div class="kpi dark"><span class="l">Lucro das vendas</span><span class="v num">' + brl(cur.lucro) + '</span>' + delta(cur.lucro, prev.lucro) + '</div>' +
+    '<div class="kpi"><span class="l">Margem</span><span class="v num">' + pct(cur.lucro / (cur.rec || 1) * 100) + '</span><span class="d" style="color:var(--muted)">depois de taxas, frete, imposto e custo</span></div>' +
+  '</section>' +
+  '<div class="row">' +
+    '<section class="card" style="flex:2 1 460px;min-width:0;display:flex;flex-direction:column;gap:18px"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><h2>Lucro por dia</h2><span style="font-size:13px;color:var(--muted)">últimos 14 dias</span></div>' +
+      '<div class="bars" role="img" aria-label="Gráfico de lucro por dia">' + daily.map((d, i) => '<div class="' + (i === 13 ? 'last' : '') + (d.v < 0 ? ' neg' : '') + '" style="height:' + Math.max(2, Math.round(Math.abs(d.v) / max * 190)) + 'px" title="' + dmy(d.t) + ': ' + brl(d.v) + '"></div>').join('') + '</div>' +
+      '<div class="tick"><span>' + dmy(daily[0].t) + '</span><span>' + dmy(daily[7].t) + '</span><span>Hoje</span></div></section>' +
+    '<section class="card" style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:18px"><h2>Por marketplace</h2>' +
+      chs.map((x) => '<div style="display:flex;flex-direction:column;gap:8px"><div style="display:flex;justify-content:space-between;gap:8px;font-size:15px;font-weight:600"><span style="display:flex;align-items:center;gap:8px"><i class="dot" style="width:10px;height:10px;border-radius:5px;background:' + x.col + '"></i>' + x.n + '</span><span>' + brl(x.a.rec) + '</span></div><div class="track"><div style="width:' + (x.a.rec / totRec * 100).toFixed(1) + '%;background:' + x.col + '"></div></div><span style="font-size:13px;color:var(--muted)">' + x.a.n + ' pedidos · lucro <b style="color:' + (x.a.lucro < 0 ? 'var(--red)' : 'var(--green)') + '">' + brl(x.a.lucro) + '</b> · margem ' + pct(x.a.lucro / (x.a.rec || 1) * 100) + '</span></div>').join('') +
+    '</section>' +
+  '</div>' +
+  '<div class="row">' +
+    '<section class="card" style="flex:1 1 320px;min-width:0;background:var(--orange-soft);display:flex;flex-direction:column;gap:14px"><div style="display:flex;justify-content:space-between;align-items:baseline"><h2>Para enviar</h2><span class="num" style="font-size:28px;color:#B84400">' + pend.length + '</span></div>' +
+      '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;font-size:14px">' +
+      [['Correios / Agência', cnt((o) => o.ship === 'Correios')], ['Flex', cnt((o) => o.ship === 'Flex')], ['Coleta Shopee', cnt((o) => o.ship === 'Coleta')], ['TikTok Shop', cnt((o) => o.ship === 'TikTok')]].map(([l, n]) => '<div style="background:#fff;border-radius:10px;padding:12px"><b>' + n + '</b> ' + l + '</div>').join('') + '</div>' +
+      '<a class="btn dark" href="#etiquetas" style="min-height:48px">' + (pend.length ? 'Imprimir ' + pend.length + ' etiquetas' : 'Ver etiquetas') + '</a></section>' +
+    '<section class="card" style="flex:2 1 460px;min-width:0"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding-bottom:8px"><h2>Produtos que mais lucram</h2><a href="#lucro" style="font-size:14px;font-weight:600">Ver lucro completo</a></div>' +
+      prods.map((x, i) => '<div class="list-row"><span class="rank">' + (i + 1) + '</span><span style="flex:1;min-width:0;font-size:15px;font-weight:500">' + esc(x.p.name) + '</span><span style="font-size:13px;color:var(--muted);white-space:nowrap">' + x.a.qty + ' un</span><span style="font-weight:700;min-width:96px;text-align:right;color:' + (x.a.lucro < 0 ? 'var(--red)' : 'var(--green)') + '">' + brl(x.a.lucro) + '</span></div>').join('') +
+    '</section>' +
+  '</div>';
+}
+
+/* ---------- VENDAS ---------- */
+function vVendas() {
+  const c = C(), u = S.ui;
+  const q = u.vq.trim().toLowerCase();
+  const base = ORDERS.filter((o) => (u.vch === 'all' || o.ch === u.vch) && (!q || (o.id + ' ' + PM[o.pid].name + ' ' + o.buyer + ' ' + o.city).toLowerCase().indexOf(q) >= 0));
+  const list = base.filter((o) => o.status === u.vst);
+  const T = agg(list, c);
+  const shown = list.slice(0, u.limit);
+  return demoBar +
+  '<div class="head"><div><h1>Vendas</h1><div class="sub">Todos os pedidos das suas contas num lugar só</div></div>' +
+  '<label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5A6480" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="sr">Buscar pedido</span><input id="vq" type="search" placeholder="Buscar pedido, produto, cliente ou cidade" value="' + esc(u.vq) + '"></label></div>' +
+  '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">' +
+    '<div class="chips">' + [['all', 'Todos', '#FF6A13'], ['ml', 'Mercado Livre', '#E6C800'], ['sh', 'Shopee', '#EE4D2D'], ['tt', 'TikTok Shop', '#111']].map(([v, l, col]) => '<button class="chip ' + (u.vch === v ? 'on' : '') + '" data-act="vch" data-v="' + v + '"><i class="dot" style="background:' + col + '"></i>' + l + '</button>').join('') + '</div>' +
+    '<div class="seg" role="group" aria-label="Status">' + [['enviar', 'A enviar'], ['enviado', 'A caminho'], ['entregue', 'Entregues'], ['cancelado', 'Cancelados']].map(([v, l]) => '<button data-act="vst" data-v="' + v + '" class="' + (u.vst === v ? 'on' : '') + '">' + l + ' ' + base.filter((o) => o.status === v).length + '</button>').join('') + '</div>' +
+  '</div>' +
+  '<div class="card" style="padding:14px 20px;display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px;color:var(--muted)"><span><b style="color:var(--ink)">' + list.length + '</b> pedidos</span><span>Faturamento <b style="color:var(--ink)">' + brl(T.rec) + '</b></span><span>Lucro <b style="color:' + (T.lucro < 0 ? 'var(--red)' : 'var(--green)') + '">' + brl(T.lucro) + '</b></span></div>' +
+  '<div style="display:flex;flex-direction:column;gap:10px">' +
+  (shown.length ? shown.map((o) => {
+    const x = calc(o, c), open = u.open === o.id, p = PM[o.pid];
+    const lab = (o.status === 'enviar' && o.ship !== 'Full') ? '<a class="btn dark" href="#etiquetas" data-act="gosel" data-id="' + o.id + '">Etiqueta</a>' : '';
+    return '<article class="order"><div class="top">' + badge(o.ch) +
+      '<div class="info"><b>' + (o.qty > 1 ? o.qty + 'x ' : '') + esc(p.name) + '</b><small>#' + o.id + ' · ' + esc(o.buyer) + ' · ' + when(o.t) + ' · ' + SHIPNAME[o.ship] + '</small></div>' +
+      '<div class="val"><b style="font-size:15px">' + brl(o.price * o.qty) + '</b><span style="font-size:13px;font-weight:600;color:' + (x.lucro < 0 ? 'var(--red)' : x.lucro > 0 ? 'var(--green)' : 'var(--muted)') + '">lucro ' + brl(x.lucro) + ' · ' + pct(x.lucro / (x.rec || 1) * 100) + '</span></div>' +
+      '<span class="pill st-' + o.status + '">' + STATUS[o.status] + (S.printed[o.id] && o.status === 'enviar' ? ' · impressa' : '') + '</span>' +
+      '<div class="acts"><button class="btn" data-act="open" data-id="' + o.id + '" aria-expanded="' + open + '">' + (open ? 'Fechar' : 'Ver custos') + '</button>' + lab + '</div></div>' +
+      (open ? '<div class="costs">' + [['Venda', brl(x.rec)], ['Custo do produto', '− ' + brl(x.custo)], ['Taxa do marketplace', '− ' + brl(x.taxa)], ['Frete' + (o.ship === 'Flex' ? ' (Flex)' : ''), '− ' + brl(x.frete)], ['Imposto', '− ' + brl(x.imp)], ['Embalagem', '− ' + brl(x.emb)]].map(([l, v]) => '<div><small>' + l + '</small><b>' + v + '</b></div>').join('') + '<div><small>Sobra pra você</small><b style="color:' + (x.lucro < 0 ? 'var(--red)' : 'var(--green)') + '">' + brl(x.lucro) + '</b></div></div>' : '') +
+      '</article>';
+  }).join('') : '<div class="empty">Nenhum pedido com esse filtro.</div>') +
+  (list.length > shown.length ? '<button class="btn" data-act="more" style="align-self:center">Mostrar mais (' + (list.length - shown.length) + ')</button>' : '') +
+  '</div>';
+}
+
+/* ---------- ETIQUETAS ---------- */
+const GROUPS = [['Correios', 'Correios / Agência', 'postar até o fim do dia'], ['Flex', 'Mercado Envios Flex', 'entrega no mesmo dia'], ['Coleta', 'Coleta Shopee', 'deixe pronto para a coleta'], ['TikTok', 'Envio TikTok Shop', 'postar no prazo do pedido']];
+function pending() { return ORDERS.filter((o) => o.status === 'enviar' && o.ship !== 'Full' && !S.printed[o.id]); }
+function vEtiquetas() {
+  const u = S.ui, pend = pending();
+  const sel = pend.filter((o) => u.sel[o.id]);
+  const all = pend.length > 0 && sel.length === pend.length;
+  const p = sel[0] || pend[0];
+  const printedToday = ORDERS.filter((o) => S.printed[o.id] && o.status === 'enviar');
+  const loja = S.cfg.loja || '[NOME DA SUA LOJA]';
+  return demoBar +
+  '<div class="head"><div><h1>Etiquetas</h1><div class="sub">Marque os pedidos e imprima tudo de uma vez, dos três marketplaces</div></div></div>' +
+  (u.done ? '<div class="ok" role="status"><span>' + esc(u.done.text) + '</span><button class="btn" data-act="undo">Desfazer</button></div>' : '') +
+  '<div class="row" style="align-items:flex-start;gap:20px">' +
+  '<section style="flex:3 1 480px;min-width:0;display:flex;flex-direction:column;gap:12px">' +
+    '<div class="card" style="padding:12px 20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px"><label style="display:flex;align-items:center;gap:12px;font-weight:600;cursor:pointer"><input type="checkbox" data-act="selall" ' + (all ? 'checked' : '') + (pend.length ? '' : ' disabled') + '>Selecionar todos os pendentes</label><span style="font-size:14px;color:var(--muted)">' + sel.length + ' de ' + pend.length + ' selecionados</span></div>' +
+    (pend.length ? GROUPS.map(([k, name, hint]) => {
+      const items = pend.filter((o) => o.ship === k);
+      if (!items.length) return '';
+      return '<div class="group"><div class="gh"><b style="font-size:14px">' + name + ' · ' + items.length + '</b><span style="font-size:13px;color:var(--muted)">' + hint + '</span></div>' +
+        items.map((o) => '<label class="lrow ' + (u.sel[o.id] ? 'sel' : '') + '"><input type="checkbox" data-act="sel" data-id="' + o.id + '" ' + (u.sel[o.id] ? 'checked' : '') + '>' + badge(o.ch) + '<span style="flex:1 1 200px;min-width:0;display:flex;flex-direction:column;gap:2px"><b style="font-size:15px;font-weight:600">' + (o.qty > 1 ? o.qty + 'x ' : '') + esc(PM[o.pid].name) + '</b><small style="font-size:13px;color:var(--muted)">#' + o.id + ' · ' + esc(o.buyer) + ' · ' + esc(o.city) + '</small></span></label>').join('') + '</div>';
+    }).join('') : '<div class="empty">Tudo impresso por aqui. Novas vendas aparecem sozinhas.</div>') +
+    (printedToday.length ? '<div class="group"><div class="gh"><b style="font-size:14px">Já impressas · ' + printedToday.length + '</b><button class="btn" data-act="reprint" style="min-height:36px">Reimprimir todas</button></div></div>' : '') +
+  '</section>' +
+  '<aside class="card" style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:16px"><h2>Impressão</h2>' +
+    '<div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:13px;font-weight:600;color:var(--muted)">Formato</span><div class="seg" style="display:flex">' + [['term', 'Térmica 10x15'], ['a4', 'A4 (4 por folha)']].map(([v, l]) => '<button style="flex:1" data-act="fmt" data-v="' + v + '" class="' + (u.fmt === v ? 'on' : '') + '">' + l + '</button>').join('') + '</div></div>' +
+    '<label style="display:flex;align-items:center;gap:10px;font-size:14px;cursor:pointer"><input type="checkbox" data-act="picking" ' + (u.picking ? 'checked' : '') + '>Lista de separação (o que pegar na prateleira)</label>' +
+    (p ? '<div class="preview"><div class="mini"><div style="display:flex;justify-content:space-between;font-weight:700"><span>' + ({ ml: 'MERCADO LIVRE', sh: 'SHOPEE', tt: 'TIKTOK SHOP' })[p.ch] + '</span><span>' + (u.fmt === 'term' ? '10x15' : 'A4') + '</span></div><div class="barcode"></div><div style="text-align:center;font-weight:700;letter-spacing:1px">' + p.id + '</div><div style="border-top:1px dashed #999;padding-top:6px;display:flex;flex-direction:column;gap:2px"><b>DESTINATÁRIO</b><span>' + esc(p.buyer) + '</span><span>' + esc(p.city) + '</span></div><div style="border-top:1px dashed #999;padding-top:6px;display:flex;flex-direction:column;gap:2px"><b>REMETENTE</b><span>' + esc(loja) + '</span></div><div style="margin-top:auto;border-top:1px dashed #999;padding-top:6px">' + esc(PM[p.pid].name) + '</div></div></div>' : '') +
+    '<button class="btn primary" data-act="print"' + (sel.length ? '' : ' disabled') + '>' + (sel.length ? 'Imprimir ' + sel.length + (sel.length === 1 ? ' etiqueta' : ' etiquetas') : 'Selecione pedidos') + '</button>' +
+    '<span style="font-size:13px;color:var(--muted);text-align:center">No modo demonstração a etiqueta sai marcada como exemplo. Com as contas conectadas, sai a etiqueta oficial do marketplace.</span>' +
+  '</aside></div>';
+}
+function buildPrint(orders) {
+  const loja = S.cfg.loja || 'Sua loja';
+  const rem = S.cfg.remetente || '';
+  const lbl = (o) => '<div class="lbl10"><div style="display:flex;justify-content:space-between;font-weight:700;font-size:12pt"><span>' + ({ ml: 'MERCADO LIVRE', sh: 'SHOPEE', tt: 'TIKTOK SHOP' })[o.ch] + '</span><span>' + SHIPNAME[o.ship] + '</span></div>' +
+    '<div style="border:2px solid #000;padding:2mm;text-align:center;font-weight:700;font-size:11pt">ETIQUETA DE DEMONSTRAÇÃO<br>NÃO VALE PARA POSTAGEM</div>' +
+    '<div style="height:22mm;background:repeating-linear-gradient(90deg,#000 0 2px,#fff 2px 4px,#000 4px 5px,#fff 5px 8px,#000 8px 11px,#fff 11px 12px);-webkit-print-color-adjust:exact;print-color-adjust:exact"></div>' +
+    '<div style="text-align:center;font-weight:700;font-size:14pt;letter-spacing:2px">' + o.id + '</div>' +
+    '<div style="border-top:1px dashed #000;padding-top:2mm;font-size:11pt"><b>DESTINATÁRIO</b><br>' + esc(o.buyer) + '<br>' + esc(o.city) + '</div>' +
+    '<div style="border-top:1px dashed #000;padding-top:2mm;font-size:10pt"><b>REMETENTE</b><br>' + esc(loja) + (rem ? '<br>' + esc(rem) : '') + '</div>' +
+    '<div style="margin-top:auto;border-top:1px dashed #000;padding-top:2mm;font-size:10pt">' + o.qty + 'x ' + esc(PM[o.pid].name) + '</div></div>';
+  let html = '';
+  if (S.ui.picking) {
+    const tot = {}; orders.forEach((o) => { tot[o.pid] = (tot[o.pid] || 0) + o.qty; });
+    html += '<div class="pick"><h2 style="font-size:16pt;margin-bottom:4mm">Lista de separação · ' + orders.length + ' pedidos</h2><table style="width:100%;border-collapse:collapse;font-size:12pt"><tr><th>Produto</th><th>Quantidade</th></tr>' + Object.keys(tot).map((k) => '<tr><td>' + esc(PM[k].name) + '</td><td>' + tot[k] + '</td></tr>').join('') + '</table></div>';
+  }
+  if (S.ui.fmt === 'a4') { for (let i = 0; i < orders.length; i += 4) html += '<div class="a4grid">' + orders.slice(i, i + 4).map(lbl).join('') + '</div>'; }
+  else html += orders.map(lbl).join('');
+  $('#print-area').innerHTML = html;
+  $('#page-size').textContent = S.ui.fmt === 'a4' ? '@page{size:A4;margin:5mm}' : '@page{size:100mm 150mm;margin:0}';
+  try { window.print(); } catch (e) {}
+}
+
+/* ---------- LUCRO ---------- */
+function vLucro() {
+  const c = C();
+  const list = inRange(30, 0);
+  const T = agg(list, c);
+  const recebido = T.rec - T.taxa - T.frete;
+  const liq = T.lucro - c.fixos - c.ads;
+  const R = T.rec || 1;
+  const fld = (label, hint, key, pre, suf) => '<label class="field"><span class="lbl"><span>' + label + '</span><small>' + hint + '</small></span><span class="inp">' + (pre ? '<span>' + pre + '</span>' : '') + '<input data-cfg="' + key + '" inputmode="decimal" value="' + esc(S.cfg[key]) + '" aria-label="' + label + '">' + (suf ? '<span>' + suf + '</span>' : '') + '</span></label>';
+  const grp = (title, col, inner) => '<div style="display:flex;flex-direction:column;gap:10px;padding-top:14px;border-top:1px solid var(--line)"><b style="display:flex;align-items:center;gap:8px;font-size:14px"><i class="dot" style="width:10px;height:10px;border-radius:5px;background:' + col + '"></i>' + title + '</b>' + inner + '</div>';
+  const dre = [['Vendas', T.rec, ''], ['(−) Taxas dos marketplaces', -T.taxa, ''], ['(−) Frete e Flex', -T.frete, ''], ['= Dinheiro que cai na conta', recebido, 's'], ['(−) Custo dos produtos', -T.custo, ''], ['(−) Embalagens', -T.emb, ''], ['(−) Impostos', -T.imp, ''], ['= Lucro das vendas', T.lucro, 's'], ['(−) Custos fixos', -c.fixos, ''], ['(−) Anúncios (Ads)', -c.ads, ''], ['= Lucro líquido', liq, 'f']];
+  const segs = [['Produto', 'produto', T.custo, '#0B1B3F', '#fff'], ['Frete', 'frete e Flex', T.frete, '#4A5A85', '#fff'], ['Taxas', 'taxas', T.taxa, '#8B97B8', '#0B1B3F'], ['Imp.', 'imposto e embalagem', T.imp + T.emb, '#C9D1E6', '#0B1B3F'], ['Fixos', 'fixos e Ads', c.fixos + c.ads, '#E3E7F0', '#0B1B3F'], ['Lucro', liq < 0 ? 'de prejuízo' : 'fica pra você', liq, liq < 0 ? '#B42318' : '#FF6A13', '#2A0E00']];
+  const chs = [['ml', 'Mercado Livre', '#E6C800'], ['sh', 'Shopee', '#EE4D2D'], ['tt', 'TikTok Shop', '#111']].map(([k, n, col]) => { const a = agg(list.filter((o) => o.ch === k), c); return '<div class="kpi" style="gap:6px"><span style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600"><i class="dot" style="width:10px;height:10px;border-radius:5px;background:' + col + '"></i>' + n + '</span><span class="num" style="font-size:22px;color:' + (a.lucro < 0 ? 'var(--red)' : 'var(--green)') + '">' + brl(a.lucro) + '</span><span style="font-size:13px;color:var(--muted)">' + pct(a.lucro / (a.rec || 1) * 100) + ' de margem · vendeu ' + brl(a.rec) + '</span></div>'; }).join('');
+  const prods = PRODUCTS.map((p) => { const os = list.filter((o) => o.pid === p.id); const a = agg(os, c); return { p, a, unit: a.lucro / (a.qty || 1) }; }).sort((x, y) => y.a.lucro - x.a.lucro);
+  const losses = prods.filter((x) => x.unit < 0);
+  return demoBar +
+  '<div class="head"><div><h1>Lucro</h1><div class="sub">Últimos 30 dias · coloque seus custos e veja o lucro real de tudo, na hora</div></div></div>' +
+  '<section class="grid4">' +
+    '<div class="kpi"><span class="l">Vendas</span><span class="v num">' + brl(T.rec) + '</span><span class="d" style="color:var(--muted)">' + T.n + ' pedidos · ' + T.qty + ' unidades</span></div>' +
+    '<div class="kpi"><span class="l">Todos os custos</span><span class="v num">' + brl(T.rec - liq) + '</span><span class="d" style="color:var(--muted)">taxas, frete, produto, imposto, fixos e Ads</span></div>' +
+    '<div class="kpi"><span class="l">Lucro das vendas</span><span class="v num">' + brl(T.lucro) + '</span><span class="d" style="color:var(--muted)">antes dos fixos e Ads · ' + pct(T.lucro / R * 100) + '</span></div>' +
+    '<div class="kpi dark"><span class="l">Lucro líquido</span><span class="v num">' + brl(liq) + '</span><span class="d ' + (liq < 0 ? 'down' : 'up') + '">' + pct(liq / R * 100) + ' de margem</span></div>' +
+  '</section>' +
+  '<div class="row" style="align-items:flex-start">' +
+  '<section class="card" style="flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:18px"><div><h2>Seus custos</h2><p style="margin:6px 0 0;font-size:13px;line-height:1.5;color:var(--muted)">Fica salvo neste aparelho. Com as contas conectadas, a taxa e o frete de cada venda vêm direto do marketplace, e estes valores servem para simular preço.</p></div>' +
+    grp('Mercado Livre', '#E6C800', fld('Comissão', 'Clássico 10–14% · Premium 15–19%', 'mlPct', '', '%') + fld('Tarifa por item', 'só itens abaixo de R$ 79', 'mlFix', 'R$', '') + fld('Custo por envio Flex', 'o que você paga na entrega', 'flex', 'R$', '')) +
+    grp('Shopee', '#EE4D2D', fld('Comissão', 'varia por faixa de preço', 'shPct', '', '%') + fld('Tarifa por item', 'CNPJ ou CPF', 'shFix', 'R$', '')) +
+    grp('TikTok Shop', '#111', fld('Comissão', 'mais o programa de frete', 'ttPct', '', '%') + fld('Tarifa por item', 'por unidade vendida', 'ttFix', 'R$', '')) +
+    grp('Seu negócio', '#FF6A13', fld('Imposto sobre a venda', 'Simples a partir de 4% · MEI: 0% e DAS nos fixos', 'imp', '', '%') + fld('Embalagem por pedido', 'caixa, fita, etiqueta', 'emb', 'R$', '') + fld('Custos fixos do mês', 'aluguel, internet, funcionário, DAS', 'fixos', 'R$', '') + fld('Anúncios (Ads) do mês', 'Mercado Ads, Shopee Ads, TikTok', 'ads', 'R$', '')) +
+    '<label style="display:flex;align-items:center;gap:10px;font-size:14px;cursor:pointer"><input type="checkbox" data-act="taxflex" ' + (S.cfg.noTaxFlex ? 'checked' : '') + '>Não cobrar imposto nas vendas Flex</label>' +
+  '</section>' +
+  '<div style="flex:2 1 460px;min-width:0;display:flex;flex-direction:column;gap:16px" id="lucro-right">' +
+    '<section class="card" style="display:flex;flex-direction:column;gap:14px"><h2>Pra onde vai cada R$ 100 que você vende</h2><div class="stack">' + segs.map(([s, l, v, bg, fg]) => { const w = Math.max(0, v) / R * 100; return '<div style="width:' + w.toFixed(2) + '%;background:' + bg + ';color:' + fg + '">' + (w >= 7 ? s : '') + '</div>'; }).join('') + '</div>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--muted)">' + segs.map(([s, l, v, bg]) => '<span style="display:flex;align-items:center;gap:6px"><i class="dot" style="width:10px;height:10px;border-radius:3px;background:' + bg + '"></i><b style="color:var(--ink)">' + brl(v / R * 100) + '</b> ' + l + '</span>').join('') + '</div></section>' +
+    '<section class="card"><h2 style="margin-bottom:10px">Conta do mês</h2><div class="dre">' + dre.map(([l, v, k]) => '<div class="' + k + '"' + (k === 'f' ? ' style="color:' + (liq < 0 ? 'var(--red)' : 'var(--green)') + '"' : '') + '><span>' + l + '</span><span style="display:flex;gap:14px"><span>' + brl(v) + '</span><em>' + pct(Math.abs(v) / R * 100) + '</em></span></div>').join('') + '</div></section>' +
+    '<section class="grid4" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">' + chs + '</section>' +
+  '</div></div>' +
+  '<section class="card" style="display:flex;flex-direction:column;gap:12px"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px"><h2>Lucro por produto</h2><span style="font-size:13px;color:var(--muted)">Custo de compra editável · valores por unidade</span></div>' +
+    (losses.length ? '<div class="alert" role="alert">' + (losses.length === 1 ? 'Atenção: ' + esc(losses[0].p.name) + ' está dando prejuízo (' + brl(losses[0].unit) + ' por unidade). Suba o preço ou renegocie o custo.' : 'Atenção: ' + losses.length + ' produtos estão dando prejuízo: ' + losses.map((x) => esc(x.p.name)).join(', ') + '.') + '</div>' : '') +
+    '<div class="scroll"><table style="min-width:760px"><thead><tr><th>Produto</th><th>Vendas</th><th>Preço</th><th>Custo</th><th>Taxas + frete</th><th>Imposto + emb.</th><th>Lucro/un</th><th>Lucro total</th></tr></thead><tbody>' +
+    prods.map((x) => { const q = x.a.qty || 1; const col = x.unit < 0 ? 'var(--red)' : 'var(--green)'; return '<tr><td style="font-weight:600">' + esc(x.p.name) + '</td><td>' + x.a.qty + '</td><td>' + brl(x.p.price) + '</td><td><span class="inp"><span>R$</span><input data-cost="' + x.p.id + '" inputmode="decimal" value="' + esc(S.costs[x.p.id]) + '" aria-label="Custo de compra de ' + esc(x.p.name) + '" style="width:64px"></span></td><td style="color:var(--muted)">' + brl((x.a.taxa + x.a.frete) / q) + '</td><td style="color:var(--muted)">' + brl((x.a.imp + x.a.emb) / q) + '</td><td style="font-weight:600;color:' + col + '">' + brl(x.unit) + '</td><td style="font-weight:700;color:' + col + '">' + brl(x.a.lucro) + '</td></tr>'; }).join('') +
+    '</tbody></table></div></section>';
+}
+
+/* ---------- CONTAS ---------- */
+function vContas() {
+  const acc = (bg, fg, ic, name, desc) => '<div class="acc"><span class="ic" style="background:' + bg + ';color:' + fg + '">' + ic + '</span><div style="flex:1 1 220px;min-width:0"><b style="font-size:15px">' + name + '</b><div style="font-size:13px;color:var(--muted);margin-top:2px">' + desc + '</div></div><span class="pill st-cancelado">Não conectada</span><button class="btn" disabled>Conectar (em breve)</button></div>';
+  return '<div class="head"><div><h1>Contas</h1><div class="sub">Suas lojas e os dados que saem na etiqueta</div></div></div>' +
+  '<section class="card"><h2>Marketplaces</h2>' +
+    acc('#FFF3A3', '#4A3F00', 'ML', 'Mercado Livre', 'Pedidos, taxas reais, frete e etiquetas') +
+    acc('#FDE3DC', '#9A2A10', 'SH', 'Shopee', 'Pedidos, comissões e etiquetas de coleta') +
+    acc('#111', '#fff', 'TT', 'TikTok Shop', 'Pedidos, comissões e etiquetas de envio') +
+  '</section>' +
+  '<section class="card" style="display:flex;flex-direction:column;gap:14px"><h2>Sua loja</h2>' +
+    '<label class="field"><span class="lbl"><span>Nome da loja</span><small>sai como remetente na etiqueta</small></span><span class="inp wide"><input data-cfg="loja" value="' + esc(S.cfg.loja) + '" placeholder="Ex.: Varado Suplementos"></span></label>' +
+    '<label class="field"><span class="lbl"><span>Endereço do remetente</span><small>rua, número, cidade e CEP</small></span><span class="inp wide"><input data-cfg="remetente" value="' + esc(S.cfg.remetente) + '" placeholder="Rua, nº · Cidade - UF · CEP"></span></label>' +
+  '</section>' +
+  '<section class="card" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px"><div><h2>Seus ajustes</h2><div style="font-size:13px;color:var(--muted);margin-top:4px">Custos, impostos e etiquetas impressas ficam salvos só neste aparelho.</div></div>' +
+    (S.ui.confirmReset ? '<div style="display:flex;gap:8px"><button class="btn" data-act="reset-no">Cancelar</button><button class="btn" data-act="reset-yes" style="border-color:var(--red);color:var(--red)">Sim, apagar</button></div>' : '<button class="btn" data-act="reset">Voltar ao padrão</button>') +
+  '</section>';
+}
+
+/* ---------- render e eventos ---------- */
+const VIEWS = { painel: vPainel, vendas: vVendas, etiquetas: vEtiquetas, lucro: vLucro, contas: vContas };
+function render(keepFocus) {
+  const view = $('#view');
+  const active = document.activeElement;
+  const key = active && (active.getAttribute('data-cfg') || active.getAttribute('data-cost') || active.id);
+  const caret = active && active.selectionStart;
+  renderNav();
+  view.innerHTML = VIEWS[route()]();
+  if (keepFocus && key) {
+    const el = view.querySelector('[data-cfg="' + key + '"],[data-cost="' + key + '"],#' + key);
+    if (el) { el.focus(); try { el.setSelectionRange(caret, caret); } catch (e) {} }
+  }
+}
+window.addEventListener('hashchange', () => { S.ui.open = null; S.ui.limit = 30; render(); window.scrollTo(0, 0); });
+
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-act]');
+  if (!b) return;
+  const a = b.getAttribute('data-act'), v = b.getAttribute('data-v'), id = b.getAttribute('data-id');
+  const u = S.ui;
+  if (a === 'period') u.period = v;
+  else if (a === 'vch') { u.vch = v; u.limit = 30; }
+  else if (a === 'vst') { u.vst = v; u.limit = 30; }
+  else if (a === 'open') u.open = u.open === id ? null : id;
+  else if (a === 'more') u.limit += 30;
+  else if (a === 'gosel') { u.sel = {}; u.sel[id] = true; return; }
+  else if (a === 'fmt') u.fmt = v;
+  else if (a === 'print') {
+    const sel = pending().filter((o) => u.sel[o.id]);
+    if (!sel.length) return;
+    buildPrint(sel);
+    sel.forEach((o) => { S.printed[o.id] = Date.now(); });
+    u.done = { ids: sel.map((o) => o.id), text: sel.length + (sel.length === 1 ? ' etiqueta enviada' : ' etiquetas enviadas') + ' para a impressora' + (u.picking ? ' + lista de separação' : '') + '.' };
+    u.sel = {}; save();
+  }
+  else if (a === 'undo') { if (u.done) u.done.ids.forEach((i) => { delete S.printed[i]; u.sel[i] = true; }); u.done = null; save(); }
+  else if (a === 'reprint') { buildPrint(ORDERS.filter((o) => S.printed[o.id] && o.status === 'enviar')); return; }
+  else if (a === 'reset') u.confirmReset = true;
+  else if (a === 'reset-no') u.confirmReset = false;
+  else if (a === 'reset-yes') { try { localStorage.removeItem(KEY); } catch (err) {} S.cfg = Object.assign({}, DEFAULT_CFG); PRODUCTS.forEach((p) => { S.costs[p.id] = String(p.cost).replace('.', ','); }); S.printed = {}; u.confirmReset = false; }
+  else return;
+  render();
+});
+document.addEventListener('change', (e) => {
+  const t = e.target, a = t.getAttribute('data-act'), u = S.ui;
+  if (a === 'sel') { const id = t.getAttribute('data-id'); if (t.checked) u.sel[id] = true; else delete u.sel[id]; }
+  else if (a === 'selall') { u.sel = {}; if (t.checked) pending().forEach((o) => { u.sel[o.id] = true; }); }
+  else if (a === 'picking') u.picking = t.checked;
+  else if (a === 'taxflex') { S.cfg.noTaxFlex = t.checked; save(); }
+  else return;
+  render();
+});
+let typing;
+document.addEventListener('input', (e) => {
+  const t = e.target;
+  if (t.id === 'vq') { S.ui.vq = t.value; S.ui.limit = 30; clearTimeout(typing); typing = setTimeout(() => render(true), 180); return; }
+  const k = t.getAttribute('data-cfg'), p = t.getAttribute('data-cost');
+  if (k) { S.cfg[k] = t.value; save(); if (k !== 'loja' && k !== 'remetente') { clearTimeout(typing); typing = setTimeout(() => render(true), 250); } }
+  else if (p) { S.costs[p] = t.value; save(); clearTimeout(typing); typing = setTimeout(() => render(true), 250); }
+});
+
+render();
+})();
+</script>
+</body>
+</html>
